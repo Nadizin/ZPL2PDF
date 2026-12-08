@@ -1,0 +1,4 @@
+Versão Release (0.1)
+
+Funciona perfeitamente, com notas mercado livre e shopee, mas exige uma mudança
+As letras na shopee ficam fracas, não é um problema do programa e sim do próprio zpl da shopee, mas agora estamos trabalhando pra contornar esse problema
