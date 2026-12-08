@@ -1,0 +1,52 @@
+name: Build & Release Windows
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+
+      - name: Build portable EXE
+        run: |
+          python assets/generate_icon.py
+          pyinstaller --clean -y ZPL2PDF.spec
+
+      - name: Install Inno Setup
+        run: choco install innosetup -y
+
+      - name: Build Setup installer
+        run: |
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\ZPL2PDF.iss
+          Copy-Item dist\ZPL2PDF.exe release\ZPL2PDF_Portatil.exe -Force
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZPL2PDF-Windows
+          path: release/*.exe
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/*.exe

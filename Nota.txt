@@ -1,3 +1,8 @@
-Versão Release (0.2)
+Versão Release (2.0 - ZPL2PDF)
 
-Agora, o programa consegue colocar em negrito os textos, melhorando a qualidade de impressão e a melhora de visualizar os textos
+Novidades:
+- Ícone próprio de etiqueta saindo de uma impressora térmica (assets/app_icon.ico).
+- Interface moderna em tema escuro com fila detalhada, barra de progresso, log da sessão e pré-visualização ao vivo.
+- Impressão direta silenciosa em segundo plano para qualquer impressora do Windows (sem precisar abrir o PDF).
+- Motor mais rápido e leve usando PyMuPDF (sem dependência do Poppler).
+- Lotes automáticos (suporta mais de 50 etiquetas sem erro do Labelary), remoção opcional de páginas em branco, colagem direta de ZPL, pasta monitorada (auto-impressão) e cache em memória.

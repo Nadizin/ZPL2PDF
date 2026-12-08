@@ -1,41 +1,29 @@
-# ZPL → PDF (GUI)
+# ZPL2PDF (GUI)
 
-Este projetinho cria um conversor de **múltiplos arquivos `.txt` contendo ZPL** para **um único PDF multi‑página**. 
-Interface simples em **Tkinter** e conversão via **Labelary**.
+Conversor e impressor direto de etiquetas térmicas (**Shopee, Mercado Livre, Correios e ZPL genérico**) com interface moderna e impressão silenciosa em segundo plano no Windows.
 
-> ⚠️ **Requer internet** (a renderização é feita pela API pública do Labelary).
+## Recursos principais
+- **Impressão Direta em Segundo Plano**: escolha a impressora e clique em **Imprimir Direto** (`Ctrl+P`) para enviar as etiquetas diretamente ao spooler do Windows, sem precisar abrir visualizador de PDF.
+- **Ícone Próprio e Visual Moderno**: tema escuro organizado com fila de arquivos, configurações rápidas, log da sessão e **pré-visualização ao vivo** página a página.
+- **Mais Rápido e Mais Leve**: usa **PyMuPDF** em memória (sem Poppler externo), processamento por LUT de alto contraste (mantendo fundo branco limpo e código de barras nítido) e **cache em memória** para não reprocessar ao pré-visualizar e imprimir.
+- **Suporte a Grandes Lotes**: divide automaticamente arquivos com muitas etiquetas em lotes compatíveis com a API do Labelary e preserva a ordem de mistura com PDFs e ZIPs.
+- **Monitorar Pasta (Auto-Imprimir)**: opcionalmente monitora uma pasta e imprime automaticamente novos arquivos `.txt`, `.zpl`, `.zip` ou `.pdf` assim que chegam.
+- **Entrada Flexível**: selecione arquivos, pastas inteiras ou cole código ZPL diretamente (`Ctrl+V`).
 
-## Como usar
-1. Instale o Python 3.9+.
-2. (Opcional, mas recomendado) Crie e ative um ambiente virtual.
-3. Instale as dependências:
+## Como executar em Python
+1. Instale Python 3.10+.
+2. Instale as dependências:
    ```bash
    pip install -r requirements.txt
    ```
-4. Rode o app:
+3. Execute:
    ```bash
    python main.py
    ```
-5. Na interface, clique em **"Adicionar .txt (ZPL)"**, selecione vários arquivos, defina **Tamanho (polegadas)** (ex.: `4x6`) e **DPMM** (ex.: `8`), e clique em **"Gerar PDF único…"**.
 
-### Dicas
-- **Tamanho (polegadas)**: `4x6` é comum (equivale a ~100x150 mm). Se a escala não bater, ajuste.
-- **DPMM**: `8` ≈ 203 dpi (impressoras térmicas populares). `12` ≈ 300 dpi.
-- Se a API recusar algum ZPL, o erro do Labelary aparece na mensagem.
-
-## Gerar .exe (Windows)
-Com o ambiente instalado, rode:
+## Gerar executável `.exe` (Windows)
+Rode `build_windows.bat` ou execute na pasta do projeto:
 ```bash
-pip install pyinstaller
-pyinstaller --onefile --noconsole --name ZPL2PDF main.py
+pyinstaller --clean -y ZPL2PDF.spec
 ```
-O executável ficará em `dist/ZPL2PDF.exe`.
-
-> Se o seu ZPL usa acentos/caracteres especiais, garanta que seus `.txt` estejam em UTF‑8. O app tenta ler em `utf-8`, `cp1252` e `latin-1`.
-
-## Limitações
-- Conversão usa Labelary (online). Para uso **100% offline**, seria necessário um **emulador de ZPL local** ou bibliotecas de interpretação de comandos ZPL (não incluídas aqui).
-- Imagens são geradas página a página e unidas em PDF via Pillow.
-
-## Licença
-MIT
+O executável com ícone próprio será gerado em `dist/ZPL2PDF.exe`.
