@@ -1,10 +1,13 @@
 # -*- coding: utf-8 -*-
-import io, zipfile, traceback
+import io, zipfile, traceback, os
 from pathlib import Path
 from tkinter import *
 from tkinter import filedialog, messagebox
 import threading, requests
 from datetime import datetime
+from pdf2image import convert_from_path
+from PIL import Image, ImageFilter
+import numpy as np
 
 APP_TITLE = "Conversor Etiquetas (Shopee / Mercado Livre)"
 DEFAULT_SIZE = "4x6"
@@ -13,11 +16,8 @@ LABELARY_URL = "http://api.labelary.com/v1/printers/{dpmm}dpmm/labels/{width}x{h
 
 files = []
 
-def is_pdf(path: Path) -> bool:
-    try:
-        return path.read_bytes()[:4] == b"%PDF"
-    except:
-        return False
+# Caminho relativo para os binários do Poppler dentro do projeto
+POPPLER_DIR = os.path.join(os.path.dirname(__file__), "poppler", "bin")
 
 def zpl_to_pdf_bytes(zpl: str, w: float, h: float, dpmm: int) -> bytes:
     url = LABELARY_URL.format(dpmm=dpmm, width=w, height=h)
@@ -38,6 +38,32 @@ def detect_platform_from_name(name: str) -> str:
         return "MercadoLivre"
     return None
 
+def fortalecer_pdf(path: Path):
+    try:
+        pages = convert_from_path(path, dpi=300, poppler_path=POPPLER_DIR)
+        processed_images = []
+
+        import cv2
+
+        for page in pages:
+            # Converter para escala de cinza
+            gray = np.array(page.convert("L"))
+
+            # Equalizar histograma para reforçar contraste
+            equalized = cv2.equalizeHist(gray)
+
+            pil_img = Image.fromarray(equalized).convert("RGB")
+
+            # Aplicar nitidez
+            pil_img = pil_img.filter(ImageFilter.UnsharpMask(radius=1, percent=150, threshold=2))
+
+            processed_images.append(pil_img)
+
+        # Salvar sobre o mesmo arquivo
+        processed_images[0].save(path, save_all=True, append_images=processed_images[1:])
+    except Exception as e:
+        messagebox.showerror("Erro", f"Falha ao fortalecer PDF:\n{e}")
+
 def main():
     root = Tk()
     root.title(APP_TITLE)
@@ -45,6 +71,7 @@ def main():
     size_var = StringVar(value=DEFAULT_SIZE)
     dpmm_var = StringVar(value=DEFAULT_DPMM)
     status_var = StringVar()
+    strengthen_var = IntVar(value=1)  # por padrão aplica fortalecimento
 
     def add_files():
         paths = filedialog.askopenfilenames(filetypes=[("TXT/PDF/ZIP", "*.txt;*.pdf;*.zip")])
@@ -72,7 +99,6 @@ def main():
             dpmm = int(dpmm_var.get())
             today = datetime.now().strftime("%Y-%m-%d")
 
-            # Detectar plataforma pelo primeiro TXT real (mesmo dentro do ZIP)
             platform = "Etiquetas"
             for f in files:
                 if f.suffix.lower() == ".txt":
@@ -106,31 +132,37 @@ def main():
 
         for path in files:
             try:
-                if is_pdf(path) or path.suffix.lower() == ".pdf":
-                    # PDFs existentes podem ser apenas copiados
-                    out.write_bytes(path.read_bytes())
-                    continue
-                elif path.suffix.lower() == ".txt":
+                if path.suffix.lower() == ".txt":
                     all_zpl += path.read_text(errors="ignore") + "\n"
                 elif path.suffix.lower() == ".zip":
                     with zipfile.ZipFile(path, "r") as z:
                         for name in z.namelist():
                             if name.lower().endswith(".txt"):
                                 all_zpl += z.read(name).decode(errors="ignore") + "\n"
+                elif path.suffix.lower() == ".pdf":
+                    # Copiar PDF existente para o output
+                    out.write_bytes(path.read_bytes())
+                    continue
             except Exception as e:
                 traceback.print_exc()
                 messagebox.showerror("Erro", f"Falha ao ler {path.name}: {e}")
                 status_var.set("Erro")
                 return
 
-        if not all_zpl.strip():
+        if not all_zpl.strip() and not any(f.suffix.lower() == ".pdf" for f in files):
             messagebox.showwarning("Aviso", "Nenhum ZPL válido encontrado.")
             status_var.set("Erro")
             return
 
         try:
-            pdf_bytes = zpl_to_pdf_bytes(all_zpl, w, h, dpmm)
-            Path(out).write_bytes(pdf_bytes)
+            if all_zpl.strip():
+                pdf_bytes = zpl_to_pdf_bytes(all_zpl, w, h, dpmm)
+                Path(out).write_bytes(pdf_bytes)
+
+            # Aplicar fortalecimento de letras se marcado
+            if strengthen_var.get():
+                fortalecer_pdf(out)
+
             messagebox.showinfo("Concluído", f"PDF salvo: {out}")
             status_var.set("Pronto")
         except Exception as e:
@@ -144,6 +176,7 @@ def main():
     Entry(top, textvariable=size_var, width=6).pack(side=LEFT, padx=5)
     Label(top, text="DPMM").pack(side=LEFT)
     Entry(top, textvariable=dpmm_var, width=4).pack(side=LEFT, padx=5)
+    Checkbutton(top, text="Fortalecer letras", variable=strengthen_var).pack(side=LEFT, padx=5)
     Button(top, text="Adicionar...", command=add_files).pack(side=LEFT, padx=5)
     Button(top, text="Remover Selecionado", command=remove_selected).pack(side=LEFT, padx=5)
     Button(top, text="Limpar Lista", command=clear_list).pack(side=LEFT, padx=5)
@@ -155,7 +188,7 @@ def main():
 
     Label(root, textvariable=status_var).pack(fill=X, padx=10, pady=5)
 
-    root.geometry("700x400")
+    root.geometry("800x450")
     root.mainloop()
 
 if __name__=="__main__":
