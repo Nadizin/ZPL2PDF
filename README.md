@@ -1,56 +1,133 @@
-# ZPL2PDF
+<a id="readme-top"></a>
 
-Se você deu a sorte de encontrar este repositório, seja bem-vindo! 👋
+[![Stargazers][stars-shield]][stars-url]
+[![Issues][issues-shield]][issues-url]
+[![Python][python-shield]][python-url]
 
-O **ZPL2PDF** nasceu de uma ideia simples: **imprimir e converter etiquetas ZPL** (Shopee, Mercado Livre, Correios e impressoras térmicas em geral) **não deveria exigir assinatura cara nem depender de serviços pagos predatórios** para algo que deveria ser básico, aberto e gratuito.
+<br />
+<div align="center">
+  <a href="https://github.com/Nadizin/ZPL2PDF">
+    <img src="assets/app_icon.png" alt="Logo ZPL2PDF" width="80" height="80">
+  </a>
 
-Aqui você tem uma ferramenta **open source**, leve e direta ao ponto para visualizar, ajustar, converter em PDF e imprimir suas etiquetas direto na impressora — sem complicação e sem paywall.
+  <h3 align="center">ZPL2PDF</h3>
 
----
+  <p align="center">
+    Conversor e impressor direto de etiquetas ZPL/PDF (Shopee, Mercado Livre, Correios) para impressoras térmicas no Windows.
+    <br />
+    <a href="https://github.com/Nadizin/ZPL2PDF/releases/latest"><strong>Baixar v2.0 »</strong></a>
+    <br />
+    <br />
+    <a href="https://github.com/Nadizin/ZPL2PDF/issues/new?labels=bug">Reportar Bug</a>
+    &middot;
+    <a href="https://github.com/Nadizin/ZPL2PDF/issues/new?labels=enhancement">Sugerir Melhoria</a>
+  </p>
+</div>
 
-## O que ele faz
+<details>
+  <summary>Índice</summary>
+  <ol>
+    <li>
+      <a href="#sobre-o-projeto">Sobre o Projeto</a>
+      <ul>
+        <li><a href="#feito-com">Feito Com</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#comecando">Começando</a>
+      <ul>
+        <li><a href="#pre-requisitos">Pré-requisitos</a></li>
+        <li><a href="#instalacao">Instalação</a></li>
+      </ul>
+    </li>
+    <li><a href="#uso">Uso</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#licenca">Licença</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ol>
+</details>
 
-- **Impressão Direta em Segundo Plano**: escolha a impressora e clique em **Imprimir Direto** (`Ctrl+P`). Ele envia direto para a impressora sem precisar ficar abrindo visualizador de PDF.
-- **Arrastar e Soltar (Drag & Drop)**: jogue arquivos `.txt`, `.zpl`, `.zip`, `.pdf` ou pastas inteiras direto na janela.
-- **Exclusão e Seleção de Páginas**: deu erro em uma etiqueta ou quer imprimir só uma específica? Na pré-visualização você exclui páginas indesejadas com um clique ou escolhe exatamente quais páginas imprimir (`1, 3-5`).
-- **Texto e Código de Barras mais Nítidos**: reforço automático de contraste para impressão térmica sair legível, sem borrar e com opção de remover páginas em branco.
-- **Pré-visualização ao Vivo + Cache**: confira cada página antes de gastar etiqueta; se já pré-visualizou, imprimir ou salvar é instantâneo.
-- **Monitorar Pasta (Auto-Imprimir)**: opcionalmente vigia uma pasta e imprime novos arquivos de etiqueta assim que eles chegam.
-- **Cole ZPL Direto (`Ctrl+V`)**: copiou um código `^XA...^XZ`? Só colar direto no programa.
+## Sobre o Projeto
 
----
+O **ZPL2PDF** transforma arquivos ZPL (e PDFs/ZIPs de etiquetas de envio) em PDFs limpos ou envia direto para a impressora térmica no Windows, sem precisar abrir leitor de PDF ou configurar páginas manualmente a cada envio.
 
-## Como baixar e usar (Windows)
+Recursos principais:
+- **Drag & Drop e `Ctrl+V`**: solte arquivos `.txt`, `.zpl`, `.zip`, `.pdf` ou pastas inteiras na janela, ou cole o código `^XA...^XZ` direto com `Ctrl+V`.
+- **Seleção e exclusão de páginas**: exclua etiquetas erradas com um clique na pré-visualização ou informe intervalos específicos (`1, 3-5`).
+- **Nitidez para impressão térmica**: reforço automático de contraste para texto e código de barras, além de remoção opcional de páginas em branco.
+- **Pré-visualização ao vivo com cache**: depois que a etiqueta aparece na prévia, imprimir ou salvar o PDF é imediato.
+- **Monitorar pasta (Auto-Imprimir)**: vigia uma pasta e imprime novas etiquetas automaticamente conforme chegam.
 
-Vá até a página de [**Releases**](https://github.com/Nadizin/ZPL2PDF/releases/latest) e escolha a opção que preferir:
+<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
-- **`ZPL2PDF_Setup_v2.0.exe`** — Instalador tradicional para Windows (cria atalho no Menu Iniciar / Área de Trabalho e tem desinstalador).
-- **`ZPL2PDF_Portatil_v2.0.exe`** — Versão portátil: é só baixar e abrir, sem instalar nada.
+### Feito Com
 
----
+* [![Python][python-shield]][python-url]
+* [![Windows][windows-shield]][windows-url]
 
-## Rodar direto pelo código-fonte (Python)
+<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
-Se quiser rodar pelo Python ou contribuir com o projeto:
+## Começando
 
-1. Instale o **Python 3.10+**.
-2. Instale as dependências:
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. Execute:
-   ```bash
-   python main.py
-   ```
+### Pré-requisitos
 
-Para gerar o executável portátil por conta própria, rode `build_windows.bat` ou:
+- Windows (para os executáveis prontos).
+- Para rodar pelo código-fonte: **Python 3.10+**.
+
+### Instalação
+
+**Opção 1 — Baixar pronto (Windows):**
+Acesse [Releases](https://github.com/Nadizin/ZPL2PDF/releases/latest) e baixe:
+- **`ZPL2PDF_Setup_v2.0.exe`** — Instalador tradicional (atalhos e desinstalador).
+- **`ZPL2PDF_Portatil_v2.0.exe`** — Versão portátil (basta baixar e abrir).
+
+**Opção 2 — Rodar pelo código-fonte:**
 ```bash
-pyinstaller --clean -y ZPL2PDF.spec
+git clone https://github.com/Nadizin/ZPL2PDF.git
+cd ZPL2PDF
+pip install -r requirements.txt
+python main.py
 ```
 
----
+<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
-## Transparência
+## Uso
 
-- A conversão de ZPL para imagem/PDF usa a API pública do **Labelary** (requer conexão com a internet nessa etapa).
-- Todo o código é aberto sob licença **MIT** — use, modifique, compartilhe e melhore à vontade.
+1. Arraste os arquivos `.zpl`, `.txt`, `.zip` ou `.pdf` para a janela (ou cole o ZPL com `Ctrl+V`).
+2. Confira as etiquetas na pré-visualização ao vivo e remova páginas indesejadas se precisar.
+3. Clique para salvar em PDF ou enviar direto para a impressora térmica configurada.
+
+<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+
+## Roadmap
+
+- [x] Drag & Drop de `.txt`, `.zpl`, `.zip`, `.pdf` e pastas
+- [x] Pré-visualização ao vivo com cache e exclusão de páginas
+- [x] Monitoramento de pasta para auto-impressão
+- [ ] Adicionar captura de tela da interface escura ao repositório
+
+<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+
+## Licença
+
+Projeto pessoal sem arquivo de licença definido no repositório. Consulte o autor antes de redistribuir.
+
+<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+
+## Contato
+
+Daniel (Nadizin) - [GitHub](https://github.com/Nadizin)
+
+Link do Projeto: [https://github.com/Nadizin/ZPL2PDF](https://github.com/Nadizin/ZPL2PDF)
+
+<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+
+<!-- MARKDOWN LINKS & IMAGES -->
+[stars-shield]: https://img.shields.io/github/stars/Nadizin/ZPL2PDF.svg?style=for-the-badge
+[stars-url]: https://github.com/Nadizin/ZPL2PDF/stargazers
+[issues-shield]: https://img.shields.io/github/issues/Nadizin/ZPL2PDF.svg?style=for-the-badge
+[issues-url]: https://github.com/Nadizin/ZPL2PDF/issues
+[python-shield]: https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white
+[python-url]: https://www.python.org/
+[windows-shield]: https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white
+[windows-url]: https://www.microsoft.com/windows
