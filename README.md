@@ -41,7 +41,7 @@
       </ul>
     </li>
     <li><a href="#uso">Uso</a></li>
-    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#estrutura-do-projeto">Estrutura do Projeto</a></li>
     <li><a href="#licenca">Licença</a></li>
     <li><a href="#contato">Contato</a></li>
   </ol>
@@ -99,12 +99,16 @@ python main.py
 
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
-## Roadmap
+## Estrutura do Projeto
 
-- [x] Drag & Drop de `.txt`, `.zpl`, `.zip`, `.pdf` e pastas
-- [x] Pré-visualização ao vivo com cache e exclusão de páginas
-- [x] Monitoramento de pasta para auto-impressão
-- [ ] Adicionar captura de tela da interface escura ao repositório
+```text
+├── core/               # Conversão ZPL/PDF, tratamento de imagem e impressão
+├── assets/             # Ícones da aplicação (app_icon.png e app_icon.ico)
+├── installer/          # Scripts de geração do instalador Windows
+├── main.py             # Ponto de entrada da interface gráfica
+├── requirements.txt    # Dependências Python
+└── build_windows.bat   # Script de build para executável Windows
+```
 
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
