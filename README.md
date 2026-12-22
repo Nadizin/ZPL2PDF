@@ -49,6 +49,8 @@
 
 ## Sobre o Projeto
 
+[![ZPL2PDF Screenshot][product-screenshot]](https://github.com/Nadizin/ZPL2PDF)
+
 O **ZPL2PDF** transforma arquivos ZPL (e PDFs/ZIPs de etiquetas de envio) em PDFs limpos ou envia direto para a impressora térmica no Windows, sem precisar abrir leitor de PDF ou configurar páginas manualmente a cada envio.
 
 Recursos principais:
@@ -103,7 +105,7 @@ python main.py
 
 ```text
 ├── core/               # Conversão ZPL/PDF, tratamento de imagem e impressão
-├── assets/             # Ícones da aplicação (app_icon.png e app_icon.ico)
+├── assets/             # Ícones (app_icon.png, app_icon.ico) e captura de tela
 ├── installer/          # Scripts de geração do instalador Windows
 ├── main.py             # Ponto de entrada da interface gráfica
 ├── requirements.txt    # Dependências Python
@@ -135,3 +137,4 @@ Link do Projeto: [https://github.com/Nadizin/ZPL2PDF](https://github.com/Nadizin
 [python-url]: https://www.python.org/
 [windows-shield]: https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white
 [windows-url]: https://www.microsoft.com/windows
+[product-screenshot]: assets/screenshot.png
